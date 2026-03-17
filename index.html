@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greece Superbank – Τραπεζική για Ιδιώτες</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gsb-blue: #003B73;
+            --gsb-dark: #002244;
+            --gsb-light: #0065B3;
+            --gsb-accent: #FFB800;
+            --gsb-gold: #D4A843;
+            --gsb-green: #2ECC71;
+            --bg-light: #F4F7FA;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A2E;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --shadow-sm: 0 2px 8px rgba(0,59,115,0.08);
+            --shadow-md: 0 8px 24px rgba(0,59,115,0.12);
+            --shadow-lg: 0 16px 48px rgba(0,59,115,0.16);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,59,115,0.08);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--gsb-blue), var(--gsb-light));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 18px;
+            font-family: 'Manrope', sans-serif;
+        }
+        .nav-logo-text {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--gsb-dark);
+        }
+        .nav-logo-text span { color: var(--gsb-light); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-links a:hover {
+            color: var(--gsb-blue);
+            background: rgba(0,59,115,0.06);
+        }
+        .nav-cta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-outline {
+            color: var(--gsb-blue);
+            border: 1.5px solid var(--gsb-blue);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: var(--gsb-blue);
+            color: white;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gsb-blue), var(--gsb-light));
+            color: white;
+            box-shadow: 0 4px 16px rgba(0,59,115,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,59,115,0.4);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gsb-accent), var(--gsb-gold));
+            color: var(--gsb-dark);
+            box-shadow: 0 4px 16px rgba(255,184,0,0.3);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255,184,0,0.4);
+        }
+        .btn-lg { padding: 16px 36px; font-size: 16px; border-radius: 14px; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 24px; height: 2px;
+            background: var(--gsb-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            padding: 140px 32px 80px;
+            background: linear-gradient(165deg, #F8FBFF 0%, #EBF3FC 40%, #E0EDFA 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0,101,179,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -150px; left: -150px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,184,0,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,59,115,0.08);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gsb-blue);
+            margin-bottom: 24px;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px;
+            background: var(--gsb-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(36px, 4.5vw, 56px);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--gsb-dark);
+            margin-bottom: 20px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--gsb-light), var(--gsb-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-medium);
+            max-width: 520px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--gsb-light), var(--gsb-accent));
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .hero-card-chip {
+            width: 48px; height: 36px;
+            background: linear-gradient(135deg, var(--gsb-gold), var(--gsb-accent));
+            border-radius: 6px;
+        }
+        .hero-card-brand {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--gsb-blue);
+        }
+        .hero-card-number {
+            font-family: 'Inter', monospace;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+        .hero-card-details {
+            display: flex;
+            justify-content: space-between;
+        }
+        .hero-card-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .hero-card-value {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+        .float-stat {
+            position: absolute;
+            background: white;
+            border-radius: 14px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 4s ease-in-out infinite;
+        }
+        .float-stat.stat-1 {
+            top: -10px; right: -30px;
+            animation-delay: 0s;
+        }
+        .float-stat.stat-2 {
+            bottom: 20px; left: -40px;
+            animation-delay: 1.5s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-stat-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .float-stat-text small {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+        .float-stat-text strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* ─── STATS BAR ─── */
+        .stats-bar {
+            background: var(--gsb-dark);
+            padding: 48px 32px;
+        }
+        .stats-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+        }
+        .stat-number span { color: var(--gsb-accent); }
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 4px;
+        }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            padding: 100px 32px;
+        }
+        .section-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gsb-light);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 800;
+            color: var(--gsb-dark);
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ─── SERVICES GRID ─── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 36px;
+            border: 1px solid rgba(0,59,115,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gsb-blue), var(--gsb-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+        }
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+        .service-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gsb-dark);
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            font-size: 15px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+        .service-card .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gsb-light);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 16px;
+            transition: gap 0.3s ease;
+        }
+        .service-card:hover .service-link { gap: 10px; }
+
+        /* ─── FEATURES ─── */
+        .features-section {
+            background: var(--bg-light);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .feature-item:hover {
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .feature-check {
+            width: 44px; height: 44px; min-width: 44px;
+            border-radius: 12px;
+            background: rgba(0,101,179,0.1);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gsb-light);
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .feature-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gsb-dark);
+            margin-bottom: 4px;
+        }
+        .feature-item p {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+        .features-visual {
+            position: relative;
+        }
+        .app-mockup {
+            background: linear-gradient(165deg, var(--gsb-dark), var(--gsb-blue));
+            border-radius: 32px;
+            padding: 40px 32px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .app-greeting {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        .app-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .app-avatar {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--gsb-accent), var(--gsb-gold));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; color: var(--gsb-dark);
+        }
+        .app-balance-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(10px);
+        }
+        .app-balance-label {
+            font-size: 13px;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+        .app-balance-amount {
+            font-family: 'Manrope', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+        }
+        .app-balance-amount span { font-size: 20px; opacity: 0.6; }
+        .app-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .app-action {
+            text-align: center;
+        }
+        .app-action-icon {
+            width: 48px; height: 48px;
+            margin: 0 auto 8px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .app-action-text {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        /* ─── MORTGAGE CTA ─── */
+        .mortgage-section {
+            background: linear-gradient(135deg, var(--gsb-dark) 0%, var(--gsb-blue) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .mortgage-section::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,184,0,0.15), transparent);
+            border-radius: 50%;
+        }
+        .mortgage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .mortgage-content h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .mortgage-content p {
+            font-size: 17px;
+            opacity: 0.8;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+        .mortgage-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+        .mortgage-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+        .mortgage-feature .check {
+            width: 24px; height: 24px;
+            background: rgba(46,204,113,0.2);
+            color: var(--gsb-green);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .mortgage-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .mortgage-stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .mortgage-stat-card h4 {
+            font-size: 14px;
+            opacity: 0.6;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .mortgage-stat-card .value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+        }
+        .mortgage-stat-card .value span {
+            font-size: 18px;
+            opacity: 0.6;
+        }
+        .mortgage-stat-card .tag {
+            display: inline-block;
+            margin-top: 8px;
+            background: rgba(46,204,113,0.2);
+            color: var(--gsb-green);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ─── AWARDS ─── */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .award-card {
+            text-align: center;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            border: 1px solid rgba(0,59,115,0.08);
+            transition: all 0.3s ease;
+        }
+        .award-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .award-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(255,184,0,0.15), rgba(212,168,67,0.15));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+        }
+        .award-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gsb-dark);
+            margin-bottom: 8px;
+        }
+        .award-card p {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+        .award-card .award-source {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--gsb-light);
+            font-weight: 600;
+        }
+
+        /* ─── CTA SECTION ─── */
+        .cta-section {
+            background: var(--bg-light);
+        }
+        .cta-card {
+            background: white;
+            border-radius: 24px;
+            padding: 64px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gsb-blue), var(--gsb-accent), var(--gsb-light));
+        }
+        .cta-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 800;
+            color: var(--gsb-dark);
+            margin-bottom: 16px;
+        }
+        .cta-card p {
+            font-size: 17px;
+            color: var(--text-medium);
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            background: var(--gsb-dark);
+            color: white;
+            padding: 80px 32px 32px;
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            opacity: 0.6;
+            line-height: 1.8;
+            margin-top: 16px;
+            max-width: 320px;
+        }
+        .footer h4 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: white; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            opacity: 0.5;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+        .footer-social a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+        .footer-social a:hover { color: white; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .hero-inner, .features-grid, .mortgage-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            .hero-visual { order: -1; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .awards-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .hero { padding: 120px 20px 60px; }
+            .section { padding: 64px 20px; }
+            .services-grid, .awards-grid { grid-template-columns: 1fr; }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .cta-card { padding: 40px 24px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 12px; }
+            .hero-card { max-width: 100%; }
+            .float-stat.stat-1 { right: -10px; }
+            .float-stat.stat-2 { left: -10px; }
+            .app-actions { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">GS</div>
+                <div class="nav-logo-text">Greece <span>Superbank</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Υπηρεσίες</a></li>
+                <li><a href="#digital">Digital Banking</a></li>
+                <li><a href="#mortgage">Στεγαστικά</a></li>
+                <li><a href="#awards">Βραβεία</a></li>
+                <li><a href="#contact">Επικοινωνία</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" class="btn btn-outline">Σύνδεση</a>
+                <a href="#" class="btn btn-primary">Greece Superbank App</a>
+            </div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    #1 Τράπεζα στην Ελλάδα
+                </div>
+                <h1>
+                    Η τραπεζική σας<br>
+                    εμπειρία, <span class="highlight">ξανά<br>ορισμένη.</span>
+                </h1>
+                <p>
+                    Ανακαλύψτε έναν κόσμο τραπεζικών υπηρεσιών σχεδιασμένο για εσάς.
+                    Καταθέσεις, δάνεια, κάρτες, ασφάλειες και επενδύσεις — όλα σε ένα μέρος.
+                </p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary btn-lg">Ανοίξτε Λογαριασμό</a>
+                    <a href="#services" class="btn btn-outline btn-lg">Εξερευνήστε →</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-chip"></div>
+                        <div class="hero-card-brand">GREECE SUPERBANK</div>
+                    </div>
+                    <div class="hero-card-number">•••• •••• •••• 4582</div>
+                    <div class="hero-card-details">
+                        <div>
+                            <div class="hero-card-label">Κάτοχος Κάρτας</div>
+                            <div class="hero-card-value">ΓΕΩΡΓΙΟΣ Κ.</div>
+                        </div>
+                        <div>
+                            <div class="hero-card-label">Λήξη</div>
+                            <div class="hero-card-value">09/28</div>
+                        </div>
+                        <div>
+                            <div style="width:40px;height:26px;display:flex;align-items:center;">
+                                <svg viewBox="0 0 40 26" fill="none"><circle cx="14" cy="13" r="10" fill="#EB001B" opacity="0.8"/><circle cx="26" cy="13" r="10" fill="#F79E1B" opacity="0.8"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-stat stat-1">
+                    <div class="float-stat-icon" style="background:rgba(46,204,113,0.12);color:var(--gsb-green);">↑</div>
+                    <div class="float-stat-text">
+                        <small>Αποταμιεύσεις</small>
+                        <strong>+12.4%</strong>
+                    </div>
+                </div>
+                <div class="float-stat stat-2">
+                    <div class="float-stat-icon" style="background:rgba(0,101,179,0.1);color:var(--gsb-light);">&#9670;</div>
+                    <div class="float-stat-text">
+                        <small>Ασφαλείς Συναλλαγές</small>
+                        <strong>24/7</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS BAR ─── -->
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-number">4.5<span> Mio.</span></div>
+                <div class="stat-label">Ενεργοί Πελάτες</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">22.9<span>%</span></div>
+                <div class="stat-label">Μερίδιο Αγοράς</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">600<span>+</span></div>
+                <div class="stat-label">Υποκαταστήματα</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">110<span>+</span></div>
+                <div class="stat-label">Χρόνια Ιστορίας</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="section" id="services">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">Υπηρεσίες</div>
+                <h2 class="section-title">Ό,τι χρειάζεστε, σε ένα μέρος</h2>
+                <p class="section-subtitle">
+                    Ολοκληρωμένες τραπεζικές λύσεις σχεδιασμένες για τις ανάγκες σας.
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(0,101,179,0.1);color:var(--gsb-light);">&#9679;</div>
+                    <h3>Λογαριασμοί</h3>
+                    <p>Τρεχούμενοι, ταμιευτήριοι και προθεσμιακοί λογαριασμοί χωρίς ελάχιστο υπόλοιπο. Άμεση πρόσβαση στα χρήματά σας.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(46,204,113,0.1);color:var(--gsb-green);">&#9650;</div>
+                    <h3>Στεγαστικά Δάνεια</h3>
+                    <p>Αγοράστε το σπίτι σας με 25% χαμηλότερο σταθερό επιτόκιο τα πρώτα 4 χρόνια. Πράσινα στεγαστικά δάνεια διαθέσιμα.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(255,184,0,0.12);color:var(--gsb-accent);">&#9644;</div>
+                    <h3>Κάρτες</h3>
+                    <p>Χρεωστικές και πιστωτικές κάρτες με ανταμοιβές. Miles & More Visa Gold για ταξιδιωτικά προνόμια.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(155,89,182,0.1);color:#9B59B6;">&#9670;</div>
+                    <h3>Ασφάλειες</h3>
+                    <p>Κατοικίας, υγείας και αυτοκινήτου. Ολοκληρωμένη προστασία μέσω της Εθνικής Ασφαλιστικής.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(231,76,60,0.1);color:#E74C3C;">&#9650;</div>
+                    <h3>Επενδύσεις</h3>
+                    <p>Greece Superbank Optimum Portfolios — 13 χαρτοφυλάκια που καλύπτουν κάθε προφίλ κινδύνου και επενδυτικό στόχο.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background:rgba(52,152,219,0.1);color:#3498DB;">&#9679;</div>
+                    <h3>Εξοικονομώ 2025</h3>
+                    <p>Χρηματοδότηση ενεργειακής αναβάθμισης κατοικίας. Εξοικονομήστε ενέργεια και χρήματα με κρατική επιδότηση.</p>
+                    <a href="#" class="service-link">Περισσότερα →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── DIGITAL BANKING ─── -->
+    <section class="section features-section" id="digital">
+        <div class="section-inner">
+            <div class="features-grid">
+                <div>
+                    <div class="section-tag">Digital Banking</div>
+                    <h2 class="section-title" style="text-align:left;">Η τράπεζα στο<br>χέρι σας</h2>
+                    <p style="color:var(--text-medium);font-size:17px;margin-bottom:36px;">
+                        Με την εφαρμογή Greece Superbank App, διαχειριστείτε τα οικονομικά σας
+                        οπουδήποτε κι αν βρίσκεστε — γρήγορα, εύκολα, ασφαλή.
+                    </p>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Άμεσες Μεταφορές</h4>
+                                <p>Μεταφέρετε χρήματα σε δευτερόλεπτα, ανά πάσα στιγμή, προς οποιονδήποτε λογαριασμό.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Πληρωμές Λογαριασμών</h4>
+                                <p>Πληρώστε λογαριασμούς ΔΕΚΟ, φόρους και ενοίκια απευθείας από το κινητό σας.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Ραντεβού Online</h4>
+                                <p>Κλείστε ραντεβού στο υποκατάστημά σας 24/7 μέσω e-banking.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Βιομετρική Είσοδος</h4>
+                                <p>Ασφαλής πρόσβαση με δακτυλικό αποτύπωμα ή αναγνώριση προσώπου.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-visual">
+                    <div class="app-mockup">
+                        <div class="app-header">
+                            <div>
+                                <div class="app-greeting">Καλημέρα,</div>
+                                <div class="app-name">Γεώργιος</div>
+                            </div>
+                            <div class="app-avatar">ΓΚ</div>
+                        </div>
+                        <div class="app-balance-card">
+                            <div class="app-balance-label">Συνολικό Υπόλοιπο</div>
+                            <div class="app-balance-amount">€24,850<span>.73</span></div>
+                        </div>
+                        <div class="app-actions">
+                            <div class="app-action">
+                                <div class="app-action-icon">&#8594;</div>
+                                <div class="app-action-text">Μεταφορά</div>
+                            </div>
+                            <div class="app-action">
+                                <div class="app-action-icon">&#9633;</div>
+                                <div class="app-action-text">Πληρωμή</div>
+                            </div>
+                            <div class="app-action">
+                                <div class="app-action-icon">&#9638;</div>
+                                <div class="app-action-text">Ανάλυση</div>
+                            </div>
+                            <div class="app-action">
+                                <div class="app-action-icon">&#9881;</div>
+                                <div class="app-action-text">Ρυθμίσεις</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MORTGAGE CTA ─── -->
+    <section class="section mortgage-section" id="mortgage">
+        <div class="section-inner">
+            <div class="mortgage-grid">
+                <div class="mortgage-content">
+                    <div class="section-tag" style="color:var(--gsb-accent);">Στεγαστικά Δάνεια</div>
+                    <h2>Αποκτήστε το δικό σας σπίτι</h2>
+                    <p>
+                        Με τα στεγαστικά δάνεια της Greece Superbank, η απόκτηση
+                        κατοικίας γίνεται πραγματικότητα. Ευέλικτες λύσεις με
+                        ανταγωνιστικά επιτόκια.
+                    </p>
+                    <div class="mortgage-features">
+                        <div class="mortgage-feature">
+                            <div class="check">✓</div>
+                            <span>25% χαμηλότερο σταθερό επιτόκιο για 4 χρόνια</span>
+                        </div>
+                        <div class="mortgage-feature">
+                            <div class="check">✓</div>
+                            <span>Πράσινα στεγαστικά για ενεργειακή αναβάθμιση</span>
+                        </div>
+                        <div class="mortgage-feature">
+                            <div class="check">✓</div>
+                            <span>Αγορά, ανέγερση, αποπεράτωση ή επισκευή</span>
+                        </div>
+                        <div class="mortgage-feature">
+                            <div class="check">✓</div>
+                            <span>Αγορά οικοπέδου</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-gold btn-lg">Υπολογίστε τη Δόση σας</a>
+                </div>
+                <div class="mortgage-visual">
+                    <div class="mortgage-stat-card">
+                        <h4>Μηνιαία Δόση από</h4>
+                        <div class="value">€385<span>/μήνα</span></div>
+                        <div class="tag">Σταθερό Επιτόκιο</div>
+                    </div>
+                    <div class="mortgage-stat-card">
+                        <h4>Χρηματοδότηση έως</h4>
+                        <div class="value">80<span>%</span></div>
+                        <div class="tag">Της αξίας ακινήτου</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── AWARDS ─── -->
+    <section class="section" id="awards">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">Βραβεία 2025</div>
+                <h2 class="section-title">Αναγνωρισμένη Αριστεία</h2>
+                <p class="section-subtitle">
+                    Τρία βραβεία Euromoney Awards for Excellence 2025
+                    επιβεβαιώνουν την ηγετική μας θέση.
+                </p>
+            </div>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">&#9733;</div>
+                    <h3>Best Bank for CSR</h3>
+                    <p>Η καλύτερη τράπεζα στην Ευρώπη για Εταιρική Κοινωνική Ευθύνη</p>
+                    <div class="award-source">Euromoney 2025</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">&#9670;</div>
+                    <h3>Best Bank for ESG</h3>
+                    <p>Η καλύτερη τράπεζα στην Ελλάδα σε κριτήρια ESG και βιωσιμότητας</p>
+                    <div class="award-source">Euromoney 2025</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">&#9674;</div>
+                    <h3>Best Digital Bank</h3>
+                    <p>Η καλύτερη ψηφιακή τράπεζα στην Ελλάδα με καινοτόμες υπηρεσίες</p>
+                    <div class="award-source">Euromoney 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA ─── -->
+    <section class="section cta-section" id="contact">
+        <div class="section-inner">
+            <div class="cta-card">
+                <h2>Ξεκινήστε σήμερα</h2>
+                <p>
+                    Ανοίξτε τον πρώτο σας λογαριασμό μέσα σε λίγες ώρες —
+                    είτε κατοικείτε στην Ελλάδα, είτε στο εξωτερικό.
+                </p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-primary btn-lg">Ανοίξτε Λογαριασμό</a>
+                    <a href="tel:+302103288000" class="btn btn-outline btn-lg">+30 210 328 8000</a>
+                </div>
+                <p style="font-size:13px;color:var(--text-light);margin-top:16px;margin-bottom:0;">
+                    Δευτέρα – Παρασκευή, 8:00 – 18:00
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo" style="margin-bottom:8px;">
+                        <div class="nav-logo-icon">GS</div>
+                        <div class="nav-logo-text" style="color:white;">Greece <span>Superbank</span></div>
+                    </a>
+                    <p>
+                        Η μεγαλύτερη τράπεζα στην Ελλάδα με πάνω από 110 χρόνια ιστορίας.
+                        Εξυπηρετούμε 4,5 Mio. πελάτες με αξιοπιστία και καινοτομία.
+                    </p>
+                </div>
+                <div>
+                    <h4>Προϊόντα</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Λογαριασμοί</a></li>
+                        <li><a href="#">Κάρτες</a></li>
+                        <li><a href="#">Δάνεια</a></li>
+                        <li><a href="#">Ασφάλειες</a></li>
+                        <li><a href="#">Επενδύσεις</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Υπηρεσίες</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">e-Banking</a></li>
+                        <li><a href="#">Greece Superbank App</a></li>
+                        <li><a href="#">Εξοικονομώ</a></li>
+                        <li><a href="#">Personal Banking</a></li>
+                        <li><a href="#">Υποστήριξη</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Επικοινωνία</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+302103288000">+30 210 328 8000</a></li>
+                        <li><a href="#">Βρείτε Υποκατάστημα</a></li>
+                        <li><a href="#">Ραντεβού Online</a></li>
+                        <li><a href="#">Προσβασιμότητα</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Greece Superbank S.A. Με επιφύλαξη παντός δικαιώματος.</span>
+                <div class="footer-social">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">LI</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Smooth reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .award-card, .feature-item, .mortgage-stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.stat-number').forEach(num => {
+                        const text = num.textContent;
+                        const match = text.match(/([\d.]+)/);
+                        if (match) {
+                            const target = parseFloat(match[1]);
+                            const suffix = text.replace(match[1], '');
+                            let current = 0;
+                            const increment = target / 40;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    current = target;
+                                    clearInterval(timer);
+                                }
+                                const display = target % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+                                num.innerHTML = display + suffix;
+                            }, 30);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+    </script>
+    <script src="https://voiceforge.salimov.ai/widget/embed.js" data-agent-id="f9e7dd81-a1d5-4a56-9feb-ac5f9882bf1d" async></script>
+</body>
+</html>
